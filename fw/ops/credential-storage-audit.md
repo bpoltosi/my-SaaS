@@ -37,7 +37,8 @@ A implementação do plugin e a documentação do fornecedor ainda precisam conf
 1. Manter as ACLs atuais; não ampliá-las.
 2. Verificar com o mantenedor do plugin se existe suporte real a Credential Manager/DPAPI/secret store antes de migrar ou editar o arquivo.
 3. Se não houver suporte, documentar o risco residual e evitar copiar a pasta para backups/sincronização sem proteção adequada.
-4. Investigar logs/backups por procedimento que não imprima nem exporte valores secretos.
-5. Rotacionar credenciais somente se surgir evidência de exposição, cópia indevida ou acesso não autorizado; não há evidência suficiente para recomendar rotação automática agora.
+4. Preferir substituir tokens literais por referências de variável de ambiente no formato suportado pelo plugin (por exemplo, `$OPENROUTER_API_KEY`), após configurar a variável no ambiente Windows do usuário e validar o lançamento. Não gravar o valor secreto em comandos, arquivos ou Issues.
+5. Investigar logs/backups por procedimento que não imprima nem exporte valores secretos.
+6. Rotacionar credenciais somente se surgir evidência de exposição, cópia indevida ou acesso não autorizado; não há evidência suficiente para recomendar rotação automática agora.
 
 A Issue permanece aberta até que o mecanismo suportado seja confirmado e o escopo de backups/logs seja verificado.
