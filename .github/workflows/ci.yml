@@ -22,10 +22,10 @@ jobs:
       # The Node/TypeScript application scaffold is not present yet.
       # Require a lockfile before enabling reproducible npm ci checks.
       - name: Validate Node lockfile
-        if: hashFiles('package.json') != '' && hashFiles('package-lock.json') != '' && hashFiles('package-lock.json') == ''
+        if: hashFiles('package.json') != '' && hashFiles('package-lock.json') == ''
         run: echo "::error::package-lock.json is required when package.json is present." && exit 1
       - name: Set up Node.js
-        if: hashFiles('package.json') != '' && hashFiles('package-lock.json') != '' && hashFiles('package-lock.json') != ''
+        if: hashFiles('package.json') != '' && hashFiles('package-lock.json') != ''
         uses: actions/setup-node@v4
         with:
           node-version: 20
