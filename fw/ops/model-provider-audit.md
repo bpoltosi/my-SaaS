@@ -33,6 +33,8 @@ O endpoint do provedor OpenRouter está configurado como `https://openrouter.ai/
 | Implementer | A confirmar; override `combo[1m]` | A definir | Pendente de sessão controlada |
 | Orchestrator | A confirmar | A definir | Pendente de sessão controlada |
 
+O override observado do Implementer é `combo[1m]`, mas não há perfil com esse modelo entre os seis perfis listados. Portanto, não há evidência de que esse override esteja roteado pelo plugin para OpenRouter/9Router. Planner e Orchestrator não têm override de modelo registrado; não há prova de que herdem o perfil Gemma apenas porque ele é o último selecionado.
+
 ## Próximos passos seguros
 
 1. Decidir os modelos preferidos por papel, considerando qualidade de planejamento, implementação, orquestração e custo.
@@ -40,5 +42,7 @@ O endpoint do provedor OpenRouter está configurado como `https://openrouter.ai/
 3. Verificar no plugin/Orca se há seleção por bot ou somente seleção global.
 4. Depois da decisão, executar uma sessão controlada de cada papel e registrar apenas o identificador do modelo/provedor efetivamente selecionado, sem tokens, cabeçalhos ou dados secretos.
 5. Definir fallback explícito e procedimento de escalonamento quando o provedor gratuito atingir limites.
+
+A documentação do plugin também informa que sessões retomadas/restauradas não passam pelo hook de lançamento; mesmo uma seleção de perfil correta não deve ser presumida em sessões já abertas.
 
 Nenhum perfil foi alterado nesta auditoria. Não se deve inferir modelo efetivo a partir de `lastProfileId`, nome do perfil ou override incompleto.
