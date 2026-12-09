@@ -1,0 +1,9 @@
+.env*
+*.pem
+*.key
+node_modules/
+dist/
+.supabase/
+.obsidian/plugins/
+.obsidian/workspace.json
+.obsidian/cache
