@@ -1,18 +1,14 @@
 ---
 name: task-slicing
-description: Fatia um plano em tarefas pequenas e verificáveis. Use sempre que for gerar ou revisar um tasks.md a partir de um plan.md.
+description: Fatia um plan.md em tarefas pequenas, verticais e verificáveis. Use sempre ao gerar ou revisar tasks.md via /speckit.tasks.
 ---
 
-# Fatiar tarefas
+# Fatiar Tarefas
 
-Uma tarefa só entra na lista se passar em TODAS as regras:
-- 1 critério de aceite só, testável, no formato:
-  "QUANDO <gatilho> ENTÃO o sistema DEVE <resultado observável>"
-- No máximo 3 arquivos tocados e ~150 linhas alteradas (código + testes)
-- Declara owns: [arquivos que pode editar] e reads: [arquivos que só lê]
-- Traz os comandos de verificação escritos ANTES do código existir
-- Traz depends_on: [ids das tarefas anteriores] — sem dependência oculta
-
-Se uma tarefa falhar em qualquer regra, divida em fatias verticais
-(um comportamento visível por vez). Nunca fatie por camada
-(uma tarefa de banco, outra de API, outra de tela).
+Uma tarefa só entra em `tasks.md` se atender a TODAS as regras:
+- **Tamanho:** no máximo 3 arquivos em `owns:` e ~150 linhas alteradas (código + testes).
+- **Fatia vertical:** entrega um comportamento observável por vez (nunca fatie horizontalmente como "tarefa só de tipos" ou "tarefa só de CSS").
+- **Aceite único:** exatamente 1 critério de aceite no formato `"QUANDO <gatilho> ENTÃO o sistema DEVE <resultado observável>"` + 1 a 3 casos negativos (`"NÃO DEVE..."`).
+- **Propriedade explícita:** declara `owns: [...]` (arquivos que pode editar) e `reads: [...]` (arquivos apenas de leitura). Arquivos compartilhados não podem ter dois donos simultâneos.
+- **Verificação nomeada:** lista os comandos exatos de terminal (`npx vitest run ...`, `npx tsc --noEmit`, `npm run lint`) antes do código existir.
+- **Dependências:** declara `depends_on: [ids]` sem dependências ocultas.
