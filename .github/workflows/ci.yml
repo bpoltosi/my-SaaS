@@ -20,22 +20,25 @@ jobs:
         run: python -m py_compile .specify/scripts/powershell/markdown_sections.py
 
       # The Node/TypeScript application scaffold is not present yet.
-      # Activate these checks automatically when package.json is added.
+      # Require a lockfile before enabling reproducible npm ci checks.
+      - name: Validate Node lockfile
+        if: hashFiles('package.json') != '' && hashFiles('package-lock.json') != '' && hashFiles('package-lock.json') == ''
+        run: echo "::error::package-lock.json is required when package.json is present." && exit 1
       - name: Set up Node.js
-        if: hashFiles('package.json') != ''
+        if: hashFiles('package.json') != '' && hashFiles('package-lock.json') != '' && hashFiles('package-lock.json') != ''
         uses: actions/setup-node@v4
         with:
           node-version: 20
           cache: npm
       - name: Install Node dependencies
-        if: hashFiles('package.json') != ''
+        if: hashFiles('package.json') != '' && hashFiles('package-lock.json') != ''
         run: npm ci
       - name: Lint
-        if: hashFiles('package.json') != ''
+        if: hashFiles('package.json') != '' && hashFiles('package-lock.json') != ''
         run: npm run lint
       - name: Type-check
-        if: hashFiles('package.json') != ''
+        if: hashFiles('package.json') != '' && hashFiles('package-lock.json') != ''
         run: npx tsc --noEmit
       - name: Run tests
-        if: hashFiles('package.json') != ''
+        if: hashFiles('package.json') != '' && hashFiles('package-lock.json') != ''
         run: npx vitest run
