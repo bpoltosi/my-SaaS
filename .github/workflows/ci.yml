@@ -1,4 +1,5 @@
 name: CI
+
 on:
   pull_request:
   push:
@@ -9,7 +10,32 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      # Spec Kit's repository helper is Python, so keep this check active
+      # independently of the frontend scaffold.
       - uses: actions/setup-python@v5
         with:
           python-version: "3.x"
-      - run: python -m py_compile .specify/scripts/powershell/markdown_sections.py
+      - name: Compile Spec Kit Python helper
+        run: python -m py_compile .specify/scripts/powershell/markdown_sections.py
+
+      # The Node/TypeScript application scaffold is not present yet.
+      # Activate these checks automatically when package.json is added.
+      - name: Set up Node.js
+        if: hashFiles('package.json') != ''
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Install Node dependencies
+        if: hashFiles('package.json') != ''
+        run: npm ci
+      - name: Lint
+        if: hashFiles('package.json') != ''
+        run: npm run lint
+      - name: Type-check
+        if: hashFiles('package.json') != ''
+        run: npx tsc --noEmit
+      - name: Run tests
+        if: hashFiles('package.json') != ''
+        run: npx vitest run
